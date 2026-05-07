@@ -12,8 +12,15 @@ Future Improvements:
 - Factor out test cases into a config file that can be passed to run.py via a CLI
 - Implement Hybrid Search query pattern
 - Measure horizontal scaling of search nodes
-- storedSource for vector search
 - 100M+ vector performance testing
+
+## storedSource Benchmark
+
+`run_amazon_ecommerce_voyage_15m_storedSource.py` benchmarks `returnStoredSource: true` against the standard baseline using the same 15.3M Amazon dataset, query set, and test matrix as the official 15m script.
+
+Requires a second search index (`stored_source_vector_index`) created with `storedSource: { include: ["title", "description", "category", "price"] }` — setup instructions are in the script docstring.
+
+`plot_storedSource.py` generates four comparison charts (recall vs latency, latency vs numCandidates, QPS vs concurrency, latency reduction %) from the results CSV.
 
 ## Official Benchmark
 
